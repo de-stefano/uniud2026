@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Custom controls</title>
+    <link rel="stylesheet" href="https://cdn.pannellum.org/2.3/pannellum.css"/>
+    <script type="text/javascript" src="https://cdn.pannellum.org/2.3/pannellum.js"></script>
+
+    <style>
+    #panorama {
+        width: 100%;
+        height: 500px;
+    }
+    .popup-hotspot {
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 50%;
+    }
+    .popup-hotspot img {
+        width: 20px; //dimensione delle icone dei pulsanti, tranne pulsante di cambio scena per cui vedi tre righe qui sotto
+        height: 20px;
+    }
+    .popup-hotspot1 img {
+        width: 100px; //dimensione della icona pulsante per cambiare scena; se pulsante è di dimensoni simili agli altri pulsanti allora inserire stesse dimensioni
+        height: 60px;
+    }
+
+    #controls {
+        position: absolute;
+        bottom: 0;
+        z-index: 2;
+        text-align: center;
+        width: 100%;
+        padding-bottom: 3px;
+    }
+    .ctrl {
+        padding: 8px 5px;
+        width: 30px;
+        text-align: center;
+        background: rgba(200, 200, 200, 0.8);
+        display: inline-block;
+        cursor: pointer;
+    }
+    .ctrl:hover {
+        background: rgba(200, 200, 200, 1);
+    }
+    </style>
+</head>
+<body>
+
+<div id="panorama">
+    <div id="controls">
+        <div class="ctrl" id="pan-up">&#9650;</div>
+        <div class="ctrl" id="pan-down">&#9660;</div>
+        <div class="ctrl" id="pan-left">&#9664;</div>
+        <div class="ctrl" id="pan-right">&#9654;</div>
+        <div class="ctrl" id="zoom-in">&plus;</div>
+        <div class="ctrl" id="zoom-out">&minus;</div>
+        <div class="ctrl" id="fullscreen">&#x2922;</div>
+    </div>
+</div>
+
+<script>
+// Create viewer
+const viewer = pannellum.viewer('panorama', {
+    "default": {
+        "firstScene": "scene1",
+        "author": "Daniele",
+        "autoLoad": true,
+"hotSpotDebug": true,
+    },
+    "scenes": {
+        "scene1": {
+            "type": "equirectangular",
+            "panorama": "https://de-stefano.github.io/img360/img-pannellum/casa360-noequi-10000.jpg", //sostituire con indirizzo link della immagine a 360 che si vuole utilizzare per il progetto
+            "yaw": -90, // Coordinata orizzontale per decidere punto in cui si apre immagine a 360
+            "pitch": -2, // Coordinata verticale per decidere punto in cui si apre immagine a 360
+            "hotSpots": [
+                {
+                    "pitch": -16,  // Coordinata verticale per posizione icona che apre il primo popup
+                    "yaw": -149,   // Coordinata orizzontale per posizione icona che apre il primo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'icon-arrow-right1.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow1', 'width=700,height=400, left= 100, top=100, scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 1,  // Coordinata verticale per posizione icona che apre secondo popup
+                    "yaw": 0,    // Coordinata orizzontale per posizione icona che apre secondo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'icon-arrow-right1.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow2', 'width=500,height=400,scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 10,  // Coordinata verticale per icona per passaggio alla seconda scena
+                    "yaw": 30,    // Coordinata orizzontale per icona per passaggio alla seconda scena
+                    "type": "custom",
+		    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot1');
+                        const icon = document.createElement('img');
+                        icon.src = 'icon-next-m.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },  
+                    "text": "Vai alla seconda scena",
+                    "sceneId": "scene2",
+ 
+                }
+            ]
+        },
+        "scene2": {
+            "type": "equirectangular",
+            "panorama": "https://de-stefano.github.io/audio-menu1/audio/piazza-san-giacomo.jpg",
+//sostituire con indirizzo link della immagine a 360 che si vuole utilizzare per la seconda scena
+            "yaw": -90, // Coordinata orizzontale per decidere punto in cui si apre immagine a 360
+            "pitch": -2, // Coordinata verticale per decidere punto in cui si apre immagine a 360
+            "hotSpots": [
+		{
+                    "pitch": -16,  // Coordinata verticale per posizione icona che apre il primo popup
+                    "yaw": -149,   // Coordinata orizzontale per posizione icona che apre il primo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow1', 'width=700,height=400, left= 100, top=100, scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 1,  // Coordinata verticale per posizione icona che apre secondo popup
+                    "yaw": 0,    // Coordinata orizzontale per posizione icona che apre secondo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow2', 'width=500,height=400,scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 0, // Coordinata verticale icona per il passaggio alla terza scena
+                    "yaw": 50, // Coordinata orizzontale per icona per passaggio alla seconda scena
+                    "type": "custom",
+"createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot1');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/solo-cartella/img-pannellum/icon-next-m.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },   
+                    "text": "Vai alla scena 3",
+                    "sceneId": "scene3"
+                }
+            ]
+        },
+
+//
+"scene3": {
+            "type": "equirectangular",
+            "panorama": "https://pannellum.org/images/alma-correlator-facility.jpg", //sostituire con indirizzo link della immagine a 360 che si vuole utilizzare per la terza scena
+            "yaw": -90,
+            "pitch": -2,
+            "hotSpots": [
+                {
+                    "pitch": -16,  // Coordinata verticale per posizione icona che apre il primo popup
+                    "yaw": -149,   // Coordinata orizzontale per posizione icona che apre il primo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow1', 'width=700,height=400, left= 100, top=100, scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 1,  // Coordinata verticale per posizione icona che apre secondo popup
+                    "yaw": 0,    // Coordinata orizzontale per posizione icona che apre secondo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow2', 'width=500,height=400,scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+
+		{
+                    "pitch": 10,
+                    "yaw": 0,
+                    "type": "custom",
+"createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot1');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/solo-cartella/img-pannellum/icon-next-m.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },    
+                    "text": "Torna alla prima scena",
+                    "sceneId": "scene1"
+                }
+            ]
+        },
+///////////
+/*"scene4": {
+            "type": "equirectangular",
+            "panorama": "https://pannellum.org/images/alma-correlator-facility.jpg",
+            "yaw": -90,
+            "pitch": -2,
+           "hotSpots": [
+                {
+                    "pitch": -16,  // Coordinata verticale per posizione icona che apre il primo popup
+                    "yaw": -149,   // Coordinata orizzontale per posizione icona che apre il primo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow1', 'width=700,height=400, left= 100, top=100, scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 1,  // Coordinata verticale per posizione icona che apre secondo popup
+                    "yaw": 0,    // Coordinata orizzontale per posizione icona che apre secondo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow2', 'width=500,height=400,scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+
+		{
+                    "pitch": 10,
+                    "yaw": 0,
+                    "type": "custom",
+"createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot1');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/solo-cartella/img-pannellum/icon-next-m.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },    
+                    "text": "Torna alla prima scena",
+                    "sceneId": "scene1"
+                }
+            ]
+        },*/
+//////////
+/*"scene5": {
+            "type": "equirectangular",
+            "panorama": "https://pannellum.org/images/alma-correlator-facility.jpg",
+            "yaw": -90,
+            "pitch": -2,
+            "hotSpots": [
+                {
+                    "pitch": -16,  // Coordinata verticale per posizione icona che apre il primo popup
+                    "yaw": -149,   // Coordinata orizzontale per posizione icona che apre il primo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow1', 'width=700,height=400, left= 100, top=100, scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+                {
+                    "pitch": 1,  // Coordinata verticale per posizione icona che apre secondo popup
+                    "yaw": 0,    // Coordinata orizzontale per posizione icona che apre secondo popup
+                    "type": "custom",
+                    "createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/audio-menu1/audio/icon-camera2.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },
+                    "clickHandlerFunc": function() {
+                        window.open('popup.html', 'PopUpWindow2', 'width=500,height=400,scrollbars=yes'); //sostituire popup.html con indirizzo del file html che si vuole aprire, verosimilmente un link internet
+                    }
+                },
+
+		{
+                    "pitch": 10,
+                    "yaw": 0,
+                    "type": "custom",
+"createTooltipFunc": function(hotSpotDiv, args) {
+                        hotSpotDiv.classList.add('popup-hotspot1');
+                        const icon = document.createElement('img');
+                        icon.src = 'https://de-stefano.github.io/solo-cartella/img-pannellum/icon-next-m.png'; //sostituire con indirizzo link della immagine che si vuole utilizzare per l'icona
+                        hotSpotDiv.appendChild(icon);
+                    },    
+                    "text": "Torna alla prima scena",
+                    "sceneId": "scene1"
+                }
+            ]
+        }*/
+////////////////
+    }
+});
+
+// Make buttons work
+document.getElementById('pan-up').addEventListener('click', function(e) {
+    viewer.setPitch(viewer.getPitch() + 10);
+});
+document.getElementById('pan-down').addEventListener('click', function(e) {
+    viewer.setPitch(viewer.getPitch() - 10);
+});
+document.getElementById('pan-left').addEventListener('click', function(e) {
+    viewer.setYaw(viewer.getYaw() - 10);
+});
+document.getElementById('pan-right').addEventListener('click', function(e) {
+    viewer.setYaw(viewer.getYaw() + 10);
+});
+document.getElementById('zoom-in').addEventListener('click', function(e) {
+    viewer.setHfov(viewer.getHfov() - 10);
+});
+document.getElementById('zoom-out').addEventListener('click', function(e) {
+    viewer.setHfov(viewer.getHfov() + 10);
+});
+document.getElementById('fullscreen').addEventListener('click', function(e) {
+    viewer.toggleFullscreen();
+});
+</script>
+
+</body>
+</html>
